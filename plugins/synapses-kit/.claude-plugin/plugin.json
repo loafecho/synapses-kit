@@ -1,6 +1,6 @@
 {
   "name": "synapses-kit",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Vault workflows for a markdown second brain, driven by a per-vault settings file.",
   "license": "MIT",
   "keywords": ["obsidian", "second-brain", "vault", "notes"]
