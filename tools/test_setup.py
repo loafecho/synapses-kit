@@ -196,9 +196,17 @@ class Starter(unittest.TestCase):
             fm = text.split("---\n")[1]
             self.assertRegex(fm, r"(?m)^created: (\{\{date\}\}|\{\{setup_date\}\})$", rel)
             self.assertRegex(fm, r"(?m)^tags: \[.*\]$", rel)
-            self.assertRegex(fm, r"(?m)^status: (seed|growing|evergreen|archived)$", rel)
+            self.assertRegex(fm, r"(?m)^status: (seed|growing|evergreen|archived|open|done)$", rel)
             self.assertRegex(fm, r"(?m)^domain: (work|personal|both)$", rel)
             self.assertNotRegex(text, r"(?m)^# ", rel)
+
+    def test_templates_start_at_the_status_kit_context_names_for_their_kind(self):
+        out = run(KIT, "context", "new-note", cwd=STARTER).stdout
+        line = next(l for l in out.splitlines() if l.strip().startswith("status:"))
+        for kind in ("person", "task", "concept", "note"):
+            want = re.search(rf"(\w+) for a {kind} note", line) or re.search(r"(\w+) for any other note", line)
+            fm = (STARTER / "Resources/templates" / f"{kind}.md").read_text().split("---\n")[1]
+            self.assertIn(f"status: {want.group(1)}\n", fm, kind)
 
     def test_settings_files_hold_only_known_keys_and_match_defaults(self):
         defaults = setup_mod.kit.parse_flat(PLUGIN / "lib/defaults.yaml")

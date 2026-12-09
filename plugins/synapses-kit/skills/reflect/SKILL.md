@@ -33,7 +33,7 @@ Then it reports, asks, applies what the user approves, and logs the run. Project
 
 ## 1. Project drift
 
-A project's main note is `<slug>.md` in `seeds`, or `<slug>/<slug>.md` in `projects`. Skip anything in an archive folder and any note whose status says it is closed. A note tagged `analysis` is a write-up, not a build: don't flag it.
+A project's main note is `<slug>.md` in `seeds`, or `<slug>/<slug>.md` in `projects`. Only those are checked here: a person's page (`evergreen`) or a task (`open`, `done`) is not a project. Skip anything in an archive folder and any note whose status says it is closed. A note tagged `analysis` is a write-up, not a build: don't flag it.
 
 Flag:
 

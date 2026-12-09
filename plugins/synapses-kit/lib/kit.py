@@ -33,6 +33,8 @@ SCHEMA = 1
 NO_SETTINGS = "no vault-settings.yaml or vault-layout.yaml found, so every value below is a kit default (/synapses-kit:setup creates them); "
 # Skills that create notes get the frontmatter block, so every one of them writes the same keys.
 WRITES_NOTES = ("new-note", "ingest", "document", "process-inbox", "close-project")
+# The status a new note starts with, by kind. Every kind not listed starts at notes.default_status.
+STATUS_BY_KIND = {"person": "evergreen", "task": "open"}
 
 
 def parse_flat(path: Path) -> dict[str, str]:
@@ -152,11 +154,12 @@ def context(skill: str) -> None:
             print(f"  {k[7:]} = {v}  [{src}]")
     if skill in WRITES_NOTES:
         req = [k.strip() for k in need(resolved, "notes.required_fields").split(",") if k.strip()]
-        print("frontmatter for a new note (copy it, then fill each <...>):")
+        kinds = "".join(f"{s} for a {k} note, " for k, s in STATUS_BY_KIND.items())
+        print("frontmatter for a new note (copy it, then fill each <...>; this status wins over a template's):")
         print("  ---")
         print(f"  created: {date.today().isoformat()}")
         print("  tags: [<3-5 existing tags>]")
-        print(f"  status: {need(resolved, 'notes.default_status')}")
+        print(f"  status: <one word: {kinds}{need(resolved, 'notes.default_status')} for any other note>")
         for k in req:
             print(f"  {k}: <required by this vault>")
         print("  ---")

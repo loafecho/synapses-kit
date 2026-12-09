@@ -1,7 +1,7 @@
 ---
 created: {{date}}
 tags: [person]
-status: seed
+status: evergreen
 domain: personal
 ---
 

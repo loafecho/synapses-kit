@@ -41,6 +41,13 @@ domain: personal
   | `evergreen` | Settled and kept current. |
   | `archived` | Finished or retired. Kept, not maintained. |
 
+  A person's page starts at `evergreen`: there is nothing to grow, only to keep current. Tasks use their own two:
+
+  | Status | Means |
+  |---|---|
+  | `open` | Still to do. A new task starts here. |
+  | `done` | Finished. Tick its box as well. |
+
 - **`domain`**: `work`, `personal` or `both`. It is the sharing gate: a note marked `personal` or `both` never leaves the vault (an export, a shared folder, a published page) unless it also carries `share: true`. Stamp it even if you share nothing today. To drop the key, empty `notes.required_fields` in `vault-settings.yaml`.
 
 Project notes add **`next_step`**: one line saying what happens next. Task notes add **`due`** when there is a date.

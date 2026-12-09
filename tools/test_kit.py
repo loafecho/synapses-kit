@@ -120,6 +120,34 @@ def test_push_context_carries_the_name_check():
     assert "commit name:" not in run(v, "context", "daily").stdout
 
 
+def status_line(out: str) -> str:
+    lines = [l.strip() for l in out.splitlines() if l.strip().startswith("status:")]
+    assert len(lines) == 1, out
+    return lines[0]
+
+
+def test_new_note_status_names_each_kind():
+    v = vault_with()
+    for skill in ("new-note", "process-inbox", "ingest", "document", "close-project"):
+        line = status_line(run(v, "context", skill).stdout)
+        assert "evergreen for a person note" in line, line
+        assert "open for a task note" in line, line
+        assert "seed for any other note" in line, line
+
+
+def test_other_kinds_follow_the_vault_default_status():
+    v = vault_with(settings="schema: 1\nnotes.default_status: growing\n")
+    line = status_line(run(v, "context", "new-note").stdout)
+    assert "growing for any other note" in line and "seed" not in line, line
+    assert "evergreen for a person note" in line and "open for a task note" in line, line
+
+
+def test_skills_that_write_no_notes_get_no_status_line():
+    v = vault_with()
+    for skill in ("daily", "lint", "push", "brief"):
+        assert "status:" not in run(v, "context", skill).stdout, skill
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
