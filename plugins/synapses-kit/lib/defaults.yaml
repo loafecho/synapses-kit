@@ -18,7 +18,7 @@ layout.seeds: Projects/Seeds
 layout.archive: Projects/_archive
 layout.context: Context
 layout.concepts: Context/concepts
-layout.people: Team
+layout.people: People
 layout.sources: Resources/sources
 layout.templates: Resources/templates
 layout.onboarding: Onboarding

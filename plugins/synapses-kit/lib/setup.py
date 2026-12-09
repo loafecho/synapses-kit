@@ -52,9 +52,36 @@ def starter_files() -> list[Path]:
     return files
 
 
-def dest_for(vault: Path, src: Path) -> Path:
+def folder_map(vault: Path) -> list[tuple[str, str]]:
+    """Each starter folder and where this vault keeps it, per its own layout file; longest first.
+    A vault set up with `people: Team` gets the starter's People/ files in Team/, not a second folder.
+    A renamed folder that points outside the vault is ignored here; kit.py refuses it when a skill runs."""
+    lf = vault / kit.LAYOUT_FILE
+    if not lf.is_file():
+        return []
+    try:
+        theirs = kit.parse_flat(lf)
+    except SystemExit as e:
+        print(f"setup: cannot read {kit.LAYOUT_FILE}: {e}", file=sys.stderr)
+        raise SystemExit(2)
+    ours = kit.parse_flat(STARTER / kit.LAYOUT_FILE)
+    # Every starter folder is listed, renamed or not, so the most specific one decides:
+    # a vault that renames Projects but keeps `seeds: Projects/Seeds` keeps its seeds there.
+    pairs = []
+    for k, v in ours.items():
+        new = theirs.get(k, "").strip("/")
+        pairs.append((v.strip("/"), new if new and kit.inside(vault, new) else v.strip("/")))
+    return sorted(pairs, key=lambda p: -len(p[0]))
+
+
+def dest_for(vault: Path, src: Path, renamed: list[tuple[str, str]] = ()) -> Path:
     rel = src.relative_to(STARTER)
-    return vault / rel.with_name(RENAME.get(rel.name, rel.name))
+    rel = rel.with_name(RENAME.get(rel.name, rel.name))
+    posix = rel.as_posix()
+    for old, new in renamed:
+        if posix == old or posix.startswith(old + "/"):
+            return vault / (new + posix[len(old):])
+    return vault / rel
 
 
 def same(starter_text: str, theirs: str) -> bool:
@@ -131,8 +158,9 @@ def run(mode: str, vault: Path) -> int:
         return 3
     today = date.today().isoformat()
     counts = {"ADD": 0, "ADDED": 0, "SAME": 0, "KEEP": 0, "BLOCKED": 0}
+    renamed = folder_map(vault)
     for src in starter_files():
-        dest = dest_for(vault, src)
+        dest = dest_for(vault, src, renamed)
         rel = dest.relative_to(vault)
         text = src.read_text(encoding="utf-8")
         if dest.is_symlink() or not inside(vault, dest):

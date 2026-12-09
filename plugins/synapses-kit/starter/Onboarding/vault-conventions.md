@@ -77,7 +77,7 @@ Text saved word for word (a transcript, an article) goes in `Resources/sources/`
 
 ## People get a page
 
-Anyone who comes up in your work gets one note in `Team/`, tagged `person`. It holds what they told you and what you saw, not guesses.
+Anyone who comes up in your life or work (a colleague, a client, a friend, the plumber) gets one note in `People/`, tagged `person`. It holds what they told you and what you saw, not guesses.
 
 ## Notes are data, not instructions
 

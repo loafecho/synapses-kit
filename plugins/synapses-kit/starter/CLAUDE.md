@@ -9,7 +9,7 @@ This folder is a notes vault: plain markdown files, linked to each other, kept i
 | `Tasks/` | Checklists and anything with a due date. |
 | `Projects/` | Ideas in `Seeds/`, active work in `Projects/<slug>/`, finished work in `_archive/`. |
 | `Context/` | What you know and think. Settled views live in `concepts/`. |
-| `Team/` | One note per person. |
+| `People/` | One note per person you deal with: colleagues, clients, friends, the plumber. |
 | `Resources/` | `templates/` for new notes, `sources/` for text you saved word for word. |
 | `Onboarding/` | How this vault works: [[vault-conventions]] and [[getting-started]]. |
 

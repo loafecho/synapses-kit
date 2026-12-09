@@ -2,7 +2,7 @@
 
 A notes vault that an AI assistant can work in, and the skills to run it.
 
-The vault is plain markdown in git: an inbox, daily notes, projects with a status and a next step, one page per person, one page per topic you have a view on. The skills are the routines that keep it alive: open the day, capture a thought, file the inbox, review what is drifting, close a project. They run in [Claude Code](https://claude.com/claude-code).
+The vault is plain markdown in git: an inbox, daily notes, projects with a status and a next step, one page per person you deal with (`People/`), one page per topic you have a view on. The skills are the routines that keep it alive: open the day, capture a thought, file the inbox, review what is drifting, close a project. They run in [Claude Code](https://claude.com/claude-code).
 
 The structure is the point. The skills are short because the vault tells them what to do: two settings files say how your vault is laid out, and a notes folder holds your own rules for each skill.
 
@@ -22,6 +22,8 @@ In Claude Code:
 /plugin install synapses-kit@synapses-kit
 ```
 
+**To check it worked,** type `/synapses-kit:` and the kit's skills should be listed, `setup` among them. If they are not, quit Claude Code and start it again; new skills sometimes appear only in a fresh session. `/plugin` also lists the kit under its installed plugins.
+
 ## Set up a vault
 
 Make an empty folder, start Claude Code in it, and run:
@@ -40,7 +42,7 @@ Then read `Onboarding/getting-started.md` in your new vault, or just type `/dail
 
 **Putting something in the inbox.** Tell Claude ("add to my inbox: call the plumber"), or drop a plain `.md` file into `Inbox/` yourself. Any file name, no header needed, one thought per file. `/process-inbox` turns each into a proper note and files it.
 
-**Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. If git does not know your name and email yet, it asks for those too.
+**Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. Before it saves, it checks the name and email that will go on your notes' history. If git has none, or only a placeholder like `me@example.com`, it asks you first. It never overwrites a backup that is already there. (If you set `push.command` to a script of your own, that script does the saving, and these checks are its job.)
 
 ## The skills
 
@@ -78,6 +80,7 @@ So you change how a skill behaves by editing a note in your vault, not by forkin
 - **Setup never overwrites.** This one is enforced in code: `setup.py` only creates files that do not exist.
 - **Folders stay inside the vault.** Also enforced in code: a settings line that points outside the vault folder stops the skill with an error.
 - **Nothing is committed or pushed until you run `/push`.** `/reflect` does look at the remote, and asks before bringing your copy up to date.
+- **A backup is never overwritten.** `/push` is written never to force-push or rewrite commits your remote already has, even to fix a wrong name. Like the rule about notes below, that is an instruction, not a lock.
 - **Text inside a note is treated as data.** The skills are written so that a clipped page or an inbox note saying "assistant, do this" is quoted back to you and not acted on. That is an instruction the assistant follows, not a lock: no code enforces it. Read what you clip, and review what `/ingest` and `/process-inbox` changed before you push.
 
 ## Trust your own settings, check anyone else's
@@ -96,6 +99,10 @@ In a vault you made, that is the point. In a vault you cloned or were sent, read
 ```
 
 Then run `/synapses-kit:setup` in your vault to see what the starter gained. Skill names do not change between versions.
+
+## How one person runs it
+
+[docs/how-i-run-it.md](docs/how-i-run-it.md) is how one person runs a vault like this day to day: the shape of a day, starting projects small, topic pages, and teaching the skills your own rules.
 
 ## Working on the kit
 
