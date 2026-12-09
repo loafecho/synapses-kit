@@ -2,7 +2,7 @@
 
 A notes vault that an AI assistant can work in, and the skills to run it.
 
-The vault is plain markdown in git: an inbox, daily notes, projects with a status and a next step, one page per person, one page per topic you have a view on. The skills are the routines that keep it alive: open the day, capture a thought, file the inbox, review what is drifting, close a project. They run in [Claude Code](https://claude.com/claude-code).
+The vault is plain markdown in git: an inbox, daily notes, projects with a status and a next step, one page per person you deal with (`People/`), one page per topic you have a view on. The skills are the routines that keep it alive: open the day, capture a thought, file the inbox, review what is drifting, close a project. They run in [Claude Code](https://claude.com/claude-code).
 
 The structure is the point. The skills are short because the vault tells them what to do: two settings files say how your vault is laid out, and a notes folder holds your own rules for each skill.
 
@@ -21,6 +21,8 @@ In Claude Code:
 /plugin marketplace add loafecho/synapses-kit
 /plugin install synapses-kit@synapses-kit
 ```
+
+**To check it worked,** type `/synapses-kit:` and the kit's skills should be listed, `setup` among them. If they are not, quit Claude Code and start it again; new skills sometimes appear only in a fresh session. `/plugin` also lists the kit under its installed plugins.
 
 ## Set up a vault
 
@@ -96,6 +98,10 @@ In a vault you made, that is the point. In a vault you cloned or were sent, read
 ```
 
 Then run `/synapses-kit:setup` in your vault to see what the starter gained. Skill names do not change between versions.
+
+## How one person runs it
+
+[docs/how-i-run-it.md](docs/how-i-run-it.md) is how one person runs a vault like this day to day: the shape of a day, starting projects small, topic pages, and teaching the skills your own rules.
 
 ## Working on the kit
 

@@ -66,6 +66,23 @@ class Setup(unittest.TestCase):
         self.assertEqual((self.v / "CLAUDE.md").read_text(), "mine\n")
         self.assertEqual((self.v / "Inbox" / "idea.md").read_text(), "an idea\n")
 
+    def test_a_renamed_folder_gets_the_starter_files_not_a_second_folder(self):
+        (self.v / "vault-layout.yaml").write_text("people: Team\nprojects: Work\nseeds: Projects/Seeds\n")
+        r = run(SETUP, "apply", cwd=self.v)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex(r.stdout, r"ADDED\s+Team/CLAUDE\.md")
+        self.assertFalse((self.v / "People").exists(), r.stdout)
+        self.assertTrue((self.v / "Work" / "example-project" / "example-project.md").is_file(), r.stdout)
+        self.assertTrue((self.v / "Projects" / "Seeds" / "example-seed.md").is_file(), r.stdout)
+        self.assertFalse((self.v / "Work" / "Seeds").exists(), r.stdout)
+
+    def test_a_rename_out_of_the_vault_is_not_followed(self):
+        (self.v / "vault-layout.yaml").write_text("people: ../elsewhere\n")
+        r = run(SETUP, "apply", cwd=self.v)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((self.v / "People" / "CLAUDE.md").is_file(), r.stdout)
+        self.assertFalse((self.v.parent / "elsewhere").exists())
+
     def test_same_tolerates_the_stamped_date_only(self):
         run(SETUP, "apply", cwd=self.v)
         seed = self.v / "Projects/Seeds/example-seed.md"
@@ -85,10 +102,10 @@ class Setup(unittest.TestCase):
     def test_a_link_out_of_the_vault_is_blocked(self):
         outside = self.v.parent / "outside"
         outside.mkdir()
-        (self.v / "Team").symlink_to(outside)
+        (self.v / "People").symlink_to(outside)
         r = run(SETUP, "apply", cwd=self.v)
         self.assertEqual(r.returncode, 1)
-        self.assertRegex(r.stdout, r"BLOCKED\s+Team/CLAUDE\.md")
+        self.assertRegex(r.stdout, r"BLOCKED\s+People/CLAUDE\.md")
         self.assertEqual(list(outside.iterdir()), [])
 
     def test_a_crashed_run_resumes(self):
@@ -209,7 +226,7 @@ class Starter(unittest.TestCase):
             r = run(KIT, "context", "ingest", cwd=t)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("notes.required_fields = domain  [vault-settings.yaml]", r.stdout)
-            self.assertIn("people = Team  [vault-layout.yaml]", r.stdout)
+            self.assertIn("people = People  [vault-layout.yaml]", r.stdout)
             self.assertIn("domain: <required by this vault>", r.stdout)
             self.assertNotIn("frontmatter for a new note", run(KIT, "context", "push", cwd=t).stdout)
 

@@ -6,7 +6,7 @@ description: >-
 
 ## What this does
 
-Puts the kit's starter vault into the current folder: the folder layout, a guide file per folder, note templates, the conventions page, two settings files and one example project. It adds only what is missing. A file that already exists is never changed, renamed or removed, so running it on a vault that is already in use is safe, and running it again later is how the user checks their vault against a newer starter.
+Puts the kit's starter vault into the current folder: the folder layout, a guide file per folder, note templates, the conventions page, two settings files and three example notes (a project with its log and links in `Projects/example-project/`, a seed in `Projects/Seeds/example-seed.md`, a topic page in `Context/concepts/capture-then-file.md`). It adds only what is missing. A file that already exists is never changed, renamed or removed, so running it on a vault that is already in use is safe, and running it again later is how the user checks their vault against a newer starter.
 
 ## Workflow
 
@@ -39,7 +39,9 @@ Puts the kit's starter vault into the current folder: the folder layout, a guide
 
 6. **Name.** If `owner.name` in `vault-settings.yaml` still says `the user`, ask what name the skills should use for them in what they write. On an answer, change that one line. If they skip the question, leave it.
 
-7. **Tell the user what to do next**, in three lines or fewer: read `Onboarding/getting-started.md`, try `/daily`, and move the example project to the archive folder when they have one of their own.
+7. **Say what was made**, from the `ADD` lines, not from memory: the folders, and each example note by its path (the example project, the example seed and the example topic page). Users go looking for what setup promised, so name all three; don't round them down to "an example project".
+
+8. **Tell the user what to do next**, in three lines or fewer: read `Onboarding/getting-started.md`, try `/daily`, and move the example notes to the archive folder once they have notes of their own.
 
 ## On a re-run
 

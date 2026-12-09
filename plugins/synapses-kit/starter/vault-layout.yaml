@@ -9,7 +9,7 @@ seeds: Projects/Seeds
 archive: Projects/_archive
 context: Context
 concepts: Context/concepts
-people: Team
+people: People
 sources: Resources/sources
 templates: Resources/templates
 onboarding: Onboarding
