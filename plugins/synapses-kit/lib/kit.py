@@ -5,6 +5,8 @@
                         the vault's addendum for that skill (or "addendum: none")
   kit get <key>         one setting, e.g. kit get push.command
   kit path <key>        absolute path of a layout location, e.g. kit path inbox
+  kit ident             the name and email git would put on a commit here, and whether
+                        it looks like a placeholder (exit 0 real, 1 placeholder or none)
 
 Values come from, highest first: the vault's vault-settings.yaml (settings) or
 vault-layout.yaml (folders), then the kit's defaults.yaml. A key the kit does not
@@ -18,6 +20,8 @@ home folder or the top of the disk with none of those, it is exit 3.
 from __future__ import annotations
 
 import os
+import re
+import subprocess
 from datetime import date
 import sys
 from pathlib import Path
@@ -100,6 +104,40 @@ def need(resolved: dict, key: str) -> str:
     return resolved[key][0]
 
 
+PLACEHOLDER_NAMES = {"me", "user", "root", "your name", "name", "admin", "test", "unknown"}
+PLACEHOLDER_DOMAIN = re.compile(r"(^|\.)(example\.(com|org|net)|localhost|localdomain|invalid|local)$", re.I)
+
+
+def placeholder(name: str, email: str) -> str:
+    """Why this name and email look like a stand-in, or '' when they look real. Only these patterns count."""
+    if not name.strip() or not email.strip():
+        return "no name or email set"
+    if name.strip().lower() in PLACEHOLDER_NAMES:
+        return f"the name '{name.strip()}' is a stand-in"
+    if "@" not in email:
+        return "the email has no @"
+    if PLACEHOLDER_DOMAIN.search(email.rsplit("@", 1)[1].strip()):
+        return f"the email domain '{email.rsplit('@', 1)[1].strip()}' is a placeholder"
+    return ""
+
+
+def ident(vault: Path) -> tuple[int, str]:
+    """(0, line) for a real-looking identity, (1, line) for a placeholder or none. Never raises."""
+    try:
+        r = subprocess.run(["git", "-C", str(vault), "var", "GIT_AUTHOR_IDENT"],
+                           capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, f"commit name: could not check ({e}); ask the user before committing"
+    m = re.match(r"^(.*?) <(.*)> \d+ [+-]\d{4}$", r.stdout.strip())
+    if r.returncode or not m:
+        return 1, "commit name: NONE (git has no name and email here); ask the user before committing"
+    name, email = m.group(1), m.group(2)
+    why = placeholder(name, email)
+    if why:
+        return 1, f"commit name: PLACEHOLDER {name} <{email}> ({why}); ask the user before committing"
+    return 0, f"commit name: OK {name} <{email}>"
+
+
 def context(skill: str) -> None:
     vault, how, resolved = load()
     print(f"synapses-kit context for /{skill}")
@@ -122,6 +160,8 @@ def context(skill: str) -> None:
         for k in req:
             print(f"  {k}: <required by this vault>")
         print("  ---")
+    if skill == "push" and (vault / ".git").exists():
+        print(ident(vault)[1])
     add = vault / need(resolved, "addenda.dir") / f"{skill}.md"
     if add.is_file():
         print(f"addendum: {add.relative_to(vault)}  (the vault owner's rules for this skill; follow them, they win over the skill where they conflict)")
@@ -133,6 +173,16 @@ def context(skill: str) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["ident"]:
+        try:
+            vault, _ = find_vault()
+        except SystemExit as e:
+            if e.code == 3:
+                print("kit: no vault found: run this from inside the vault folder, or set VAULT_ROOT to it", file=sys.stderr)
+            raise
+        code, line = ident(vault)
+        print(line)
+        return code
     if len(argv) != 2 or argv[0] not in ("context", "get", "path"):
         print(__doc__, file=sys.stderr)
         return 2

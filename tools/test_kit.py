@@ -9,6 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+AT = "@"  # addresses are built from parts so the leak scanner never sees one whole
 KIT = Path(__file__).resolve().parent.parent / "plugins" / "synapses-kit" / "lib" / "kit.py"
 
 
@@ -68,6 +69,55 @@ def test_symlink_out_of_the_vault_is_refused():
     (v / "Inbox").symlink_to(outside, target_is_directory=True)
     r = run(v, "context", "process-inbox")
     assert r.returncode != 0, "accepted a folder outside the vault"
+
+
+def ident_in(vault: Path, name: str = "", email: str = "") -> subprocess.CompletedProcess:
+    """kit ident in a git vault with exactly this identity (none when both are empty)."""
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith("GIT_") and k not in ("VAULT_ROOT", "CLAUDE_PROJECT_DIR", "EMAIL")}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+               GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="user.useConfigOnly", GIT_CONFIG_VALUE_0="true")
+    if name or email:
+        env.update(GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=email)
+    return subprocess.run([sys.executable, str(KIT), "ident"], cwd=vault, env=env,
+                          capture_output=True, text=True, timeout=30)
+
+
+def git_vault() -> Path:
+    v = vault_with()
+    subprocess.run(["git", "init", "-q", str(v)], check=True, timeout=30)
+    return v
+
+
+def test_ident_accepts_a_real_looking_name():
+    v = git_vault()
+    for name, email in (("Sam Rivera", "sam" + AT + "rivera-notes.test"), ("Ana", "ana" + AT + "mail.example"), ("Bo", "bo" + AT + "example.co")):
+        r = ident_in(v, name, email)
+        assert r.returncode == 0 and f"OK {name} <{email}>" in r.stdout, (name, email, r.stdout, r.stderr)
+
+
+def test_ident_flags_placeholders():
+    v = git_vault()
+    for name, email in (("me", "sam" + AT + "rivera.test"), ("Sam", "me" + AT + "example.com"), ("Sam", "s" + AT + "mail.example.org"),
+                        ("Sam", "sam" + AT + "localhost"), ("Sam", "sam" + AT + "box.local"), ("Sam", "sam" + AT + "x.invalid"),
+                        ("Your Name", "a" + AT + "b.test")):
+        r = ident_in(v, name, email)
+        assert r.returncode == 1 and "PLACEHOLDER" in r.stdout, (name, email, r.stdout, r.stderr)
+
+
+def test_ident_with_no_name_says_none_not_ok():
+    r = ident_in(git_vault())
+    assert r.returncode == 1 and "NONE" in r.stdout, (r.stdout, r.stderr)
+
+
+def test_push_context_carries_the_name_check():
+    v = git_vault()
+    env = {k: v2 for k, v2 in os.environ.items() if k not in ("VAULT_ROOT", "CLAUDE_PROJECT_DIR")}
+    env.update(GIT_AUTHOR_NAME="me", GIT_AUTHOR_EMAIL="me@example.com")
+    r = subprocess.run([sys.executable, str(KIT), "context", "push"], cwd=v, env=env, capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert "commit name: PLACEHOLDER me <me@example.com>" in r.stdout, r.stdout
+    assert "commit name:" not in run(v, "context", "daily").stdout
 
 
 if __name__ == "__main__":

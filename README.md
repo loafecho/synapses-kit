@@ -42,7 +42,7 @@ Then read `Onboarding/getting-started.md` in your new vault, or just type `/dail
 
 **Putting something in the inbox.** Tell Claude ("add to my inbox: call the plumber"), or drop a plain `.md` file into `Inbox/` yourself. Any file name, no header needed, one thought per file. `/process-inbox` turns each into a proper note and files it.
 
-**Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. If git does not know your name and email yet, it asks for those too.
+**Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. Before it saves, it checks the name and email that will go on your notes' history. If git has none, or only a placeholder like `me@example.com`, it asks you first. It never overwrites a backup that is already there.
 
 ## The skills
 
@@ -80,6 +80,7 @@ So you change how a skill behaves by editing a note in your vault, not by forkin
 - **Setup never overwrites.** This one is enforced in code: `setup.py` only creates files that do not exist.
 - **Folders stay inside the vault.** Also enforced in code: a settings line that points outside the vault folder stops the skill with an error.
 - **Nothing is committed or pushed until you run `/push`.** `/reflect` does look at the remote, and asks before bringing your copy up to date.
+- **A backup is never overwritten.** `/push` is written never to force-push or rewrite commits your remote already has, even to fix a wrong name. Like the rule about notes below, that is an instruction, not a lock.
 - **Text inside a note is treated as data.** The skills are written so that a clipped page or an inbox note saying "assistant, do this" is quoted back to you and not acted on. That is an instruction the assistant follows, not a lock: no code enforces it. Read what you clip, and review what `/ingest` and `/process-inbox` changed before you push.
 
 ## Trust your own settings, check anyone else's
