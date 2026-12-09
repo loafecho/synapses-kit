@@ -1,0 +1,8 @@
+{
+  "name": "synapses-kit",
+  "owner": {"name": "synapses-kit contributors"},
+  "metadata": {"description": "Run Claude Code on a markdown second-brain vault: daily notes, capture, inbox triage, linting, weekly review."},
+  "plugins": [
+    {"name": "synapses-kit", "source": "./plugins/synapses-kit", "description": "Vault workflows for a markdown second brain, driven by a per-vault settings file."}
+  ]
+}

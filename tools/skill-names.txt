@@ -1,0 +1,11 @@
+brief
+close-project
+daily
+document
+ingest
+lint
+new-note
+process-inbox
+push
+reflect
+setup

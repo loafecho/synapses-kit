@@ -1,0 +1,21 @@
+# Settings the synapses-kit skills read. Flat "key: value" lines, '#' starts a comment, no quotes.
+# A key you delete falls back to the kit's default. /synapses-kit:setup lists keys the kit has added since.
+
+schema: 1
+
+# How the skills refer to you in what they write.
+owner.name: the user
+
+# Frontmatter keys every new note must carry, on top of created, tags and status. Comma list.
+# `domain` is the sharing gate described in Onboarding/vault-conventions.md. Empty the line to drop it.
+notes.required_fields: domain
+
+# The status a new note starts with.
+notes.default_status: seed
+
+# Empty: /push runs git add, commit and push on the files it names.
+# Set it to a command of your own if changes must land another way (a pull request, a review step).
+push.command:
+
+# Where your own rules for each skill live: one file per skill, <skill>.md.
+addenda.dir: .claude/kit-addenda

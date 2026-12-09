@@ -1,0 +1,10 @@
+# Obsidian keeps per-machine window state here; the rest of .obsidian/ is worth sharing.
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+.DS_Store
+# Keys and passwords do not belong in a notes vault. These lines keep the common ones out of git if one lands here.
+.env
+.env.*
+*.pem
+*.key

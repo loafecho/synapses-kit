@@ -1,0 +1,15 @@
+# Which folder each kind of note lives in. Rename a folder here and the skills follow.
+# You may add locations of your own; the skills print them with the rest.
+
+inbox: Inbox
+daily: Daily
+tasks: Tasks
+projects: Projects
+seeds: Projects/Seeds
+archive: Projects/_archive
+context: Context
+concepts: Context/concepts
+people: Team
+sources: Resources/sources
+templates: Resources/templates
+onboarding: Onboarding

@@ -1,0 +1,24 @@
+# Every key the kit knows, with its default. A key not listed here is an error.
+# Flat "key: value" lines, '#' comments, no quoting.
+
+# --- settings (vault-settings.yaml) ---
+schema: 1
+owner.name: the user
+notes.required_fields:          # comma list of extra frontmatter keys every new note must carry
+notes.default_status: seed
+push.command:                   # empty = git add, commit and push the named paths; else this command lands them
+addenda.dir: .claude/kit-addenda
+
+# --- layout (vault-layout.yaml): logical location -> folder ---
+layout.inbox: Inbox
+layout.daily: Daily
+layout.tasks: Tasks
+layout.projects: Projects
+layout.seeds: Projects/Seeds
+layout.archive: Projects/_archive
+layout.context: Context
+layout.concepts: Context/concepts
+layout.people: Team
+layout.sources: Resources/sources
+layout.templates: Resources/templates
+layout.onboarding: Onboarding

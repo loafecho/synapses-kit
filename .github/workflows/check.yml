@@ -1,0 +1,36 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tests
+        run: |
+          python3 tools/test_leak_scan.py
+          python3 tools/test_setup.py
+          python3 tools/test_kit.py
+          python3 tools/test_check_release.py
+      - name: No personal data (generic rules)
+        run: python3 tools/leak-scan.py --generic-only --path .
+      - name: Version bump and frozen skill names
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            python3 tools/check-release.py --base "origin/$BASE_REF"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            python3 tools/check-release.py --base "$BEFORE"
+          else
+            echo "no earlier commit to compare with (first push of a branch): checking names only"
+            python3 tools/check-release.py --names-only
+          fi
