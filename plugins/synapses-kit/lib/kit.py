@@ -36,9 +36,10 @@ WRITES_NOTES = ("new-note", "ingest", "document", "process-inbox", "close-projec
 # The status a new note starts with, by kind. Every kind not listed starts at notes.default_status.
 STATUS_BY_KIND = {"person": "evergreen", "task": "open"}
 # How every skill talks to the user. One rule here, not a copy in each skill.
-PLAIN_WORDS = ("replies to the user: plain words. Don't use git or note-format terms (git mv, mv, commit, staged, "
+PLAIN_WORDS = ("replies to the user: plain words. Don't use git or note-format terms (git mv, mv, commit, committed, staged, "
                "untracked, commit hashes, wikilink, frontmatter, YAML) unless the user used them first or this skill's report "
-               "format spells them out: say moved, saved, link, the note's header.")
+               "format spells them out. Not \"moved with mv because git mv failed\" or \"saved but not committed\": "
+               "say \"moved\", \"link\", \"the note's header\", \"saved here, not backed up until you run /push\".")
 
 
 def parse_flat(path: Path) -> dict[str, str]:
