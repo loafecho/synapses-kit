@@ -148,6 +148,21 @@ def test_skills_that_write_no_notes_get_no_status_line():
         assert "status:" not in run(v, "context", skill).stdout, skill
 
 
+def test_every_skill_gets_the_plain_words_rule_once_before_the_addendum():
+    v = vault_with()
+    (v / ".claude" / "kit-addenda").mkdir(parents=True)
+    names = (KIT.parent.parent.parent.parent / "tools" / "skill-names.txt").read_text().split()
+    assert len(names) >= 10, names
+    for skill in names:
+        (v / ".claude" / "kit-addenda" / f"{skill}.md").write_text("Say commit if you like.\n")
+        out = run(v, "context", skill).stdout
+        rule = [l for l in out.splitlines() if l.startswith("replies to the user: plain words.")]
+        assert len(rule) == 1, (skill, out)
+        for term in ("git mv", "wikilink", "frontmatter"):
+            assert term in rule[0], (term, rule[0])
+        assert out.index(rule[0]) < out.index("--- begin addendum ---"), (skill, out)
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
