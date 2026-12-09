@@ -42,7 +42,7 @@ Then read `Onboarding/getting-started.md` in your new vault, or just type `/dail
 
 **Putting something in the inbox.** Tell Claude ("add to my inbox: call the plumber"), or drop a plain `.md` file into `Inbox/` yourself. Any file name, no header needed, one thought per file. `/process-inbox` turns each into a proper note and files it.
 
-**Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. Before it saves, it checks the name and email that will go on your notes' history. If git has none, or only a placeholder like `me@example.com`, it asks you first. It never overwrites a backup that is already there.
+**Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. Before it saves, it checks the name and email that will go on your notes' history. If git has none, or only a placeholder like `me@example.com`, it asks you first. It never overwrites a backup that is already there. (If you set `push.command` to a script of your own, that script does the saving, and these checks are its job.)
 
 ## The skills
 

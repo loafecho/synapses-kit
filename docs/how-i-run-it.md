@@ -14,7 +14,7 @@ The kit is the part anyone can install. This page is the other part: how one per
 
 **When something is worth keeping, say so.** At the end of a working session I ask `/document` whether anything from it belongs in the vault. Most of the time the answer is "nothing", which is the point: the vault stays lean because the default is not to write.
 
-**Saving.** `/push` commits only the files that session touched. In my own vault that command is replaced (see below): changes land as a pull request that a check approves, because more than one assistant session writes to the vault at once.
+**Saving.** `/push` commits only the files that session touched. You can swap in your own command for the last step (see below), for example one that opens a pull request instead of pushing straight to the main branch.
 
 ## Projects start small
 
@@ -31,7 +31,7 @@ When a project ships, `/close-project` folds its working files (track logs, hand
 
 ## One page per topic for what I think
 
-`Context/concepts/` holds one page per topic I have a settled view on: how I price work, what I think about a tool, a rule I keep relearning. When a new note confirms, sharpens or contradicts a page, the page is updated and the note is linked as evidence. `/ingest` and `/process-inbox` do this check for me, and they never settle a contradiction on their own: they show me both sides.
+`Context/concepts/` holds one page per topic I have a settled view on: how I plan a week, what I think about a tool, a rule I keep relearning. When a new note confirms, sharpens or contradicts a page, the page is updated and the note is linked as evidence. `/ingest` and `/process-inbox` do this check for me, and they never settle a contradiction on their own: they show me both sides.
 
 This is the slowest part to pay off and the one I value most. After a few months the concept pages are a better summary of what I believe than anything I could write from scratch.
 
@@ -40,18 +40,17 @@ This is the slowest part to pay off and the one I value most. After a few months
 I never edit the skills. When I want one to behave differently in my vault, I write a sentence in `.claude/kit-addenda/<skill>.md`:
 
 > `.claude/kit-addenda/daily.md`
-> - If the last daily note is more than a week old, mention the gap once and move on.
-> - Never create a separate brief note; the brief goes in the reply.
+> - List at most five carried-over tasks; put the rest under "Later".
+> - On weekends, skip the list of what changed in the vault.
 
 The skill prints that file before it starts, and where my rule and the skill disagree, mine wins. When the kit updates, my rules stay put.
 
-My `vault-settings.yaml` makes three changes from the defaults:
+Two settings are worth knowing about early:
 
-- `notes.required_fields: domain`. Every note says whether it is work, personal or both, so I can always answer "may this leave the vault?" by reading one line.
-- `push.command` points at a small script of mine that opens a pull request instead of pushing straight to the main branch.
-- `notes.default_status: seed`, so nothing starts out looking more finished than it is.
+- `notes.required_fields: domain` (on in the starter). Every note says whether it is work, personal or both, so "may this leave the vault?" is answered by reading one line.
+- `push.command` in `vault-settings.yaml`. Empty, `/push` commits and pushes itself. Set it to a script of your own and `/push` hands the commit and push to that script.
 
-My `vault-layout.yaml` adds a dozen folders the kit does not know about (money, research, meeting notes). The skills file into them because the layout file names them.
+`vault-layout.yaml` can name folders the kit does not know about. The skills file into them because the layout file names them.
 
 ## Rules I would keep even without an assistant
 
