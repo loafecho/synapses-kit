@@ -47,7 +47,8 @@ Works through every note in `inbox`: decides what each one is, tidies it, and mo
    | Passing thought, under 3 sentences, no clear home | merge into the related note, or flag |
 
 4. **Tidy each note** as you go:
-   - Frontmatter complete: `created`, `tags`, `status`, plus any key the settings in step 0 require. Add what is missing; never overwrite what the user chose.
+   - Frontmatter complete: start from the block step 0 printed. Its `status` line gives the value for a person, a task and any other note. Add what is missing; never overwrite a value the user wrote in the note.
+   - **Into a template's shape.** If `templates` has a template for the note's kind (a person, a task), use its sections. Put each piece of the captured text under the section it belongs to, once, in the user's words. The sections replace the raw capture: don't keep the original line above them, and leave a section empty rather than repeat a line in it.
    - A task whose note gives no date gets no `due` key: never an empty `due:` line, never a guessed date. Keep a list of these for the report.
    - Tags: reuse the vault's existing tags, 3 to 5 per note, broad over narrow.
    - Wikilinks to related notes, each one checked to exist.
@@ -61,7 +62,7 @@ Works through every note in `inbox`: decides what each one is, tidies it, and mo
    ```
 
 6. **Do it**, without waiting for per-note approval.
-   - Move with `git mv` when the vault is a git repo, so history follows the file.
+   - Move with `git mv` when git already tracks the file, so history follows it. A capture git does not track yet is moved with a plain move. Which one you used is not news for the report.
    - If the destination already holds a file of that name, do not overwrite. Skip the move and report the clash.
    - After a move, update wikilinks elsewhere in the vault that pointed at the old name.
    - If one move fails, report it and carry on with the rest.
