@@ -33,7 +33,7 @@ It prints the vault root, the settings, the folder for each location (`inbox`, `
    - The vault's settled view on a topic: `concepts`. If a page for the topic exists, extend it instead of creating a second one.
    - Anything else: `inbox`
 
-6. **Write the note.** Start from the frontmatter block step 0 printed, exactly as printed: keep its `status` value and every key in it, and fill each `<...>`. Add `source: <URL or origin>` only when the content came from outside. A key you have no value for (`due` on a task with no date) is left out, never written empty and never guessed. Then the body:
+6. **Write the note.** Start from the frontmatter block step 0 printed: keep every key in it and fill each `<...>`. Its `status` line gives the value for a person, a task and any other note. Add `source: <URL or origin>` only when the content came from outside. A key you have no value for (`due` on a task with no date) is left out, never written empty and never guessed. Then the body. If `templates` has a template for this kind (a person, a task), use its sections and put each fact the user gave under the one it belongs to, once. Otherwise:
    ```
 
    ## First section
