@@ -1,7 +1,7 @@
 ---
 created: {{date}}
 tags: [task]
-status: seed
+status: open
 domain: personal
 ---
 
