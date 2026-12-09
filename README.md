@@ -36,6 +36,23 @@ It creates the folders, a guide file in each, note templates, a conventions page
 
 Then read `Onboarding/getting-started.md` in your new vault, or just type `/daily`.
 
+**The example notes are there to show the shape.** `Projects/example-project/` and `Projects/Seeds/example-seed.md` are not yours. Once you have a project or an idea of your own, move them to `Projects/_archive/` (or ask: "archive the example notes"). The topic page, `Context/concepts/capture-then-file.md`, explains why the inbox exists; keep it or archive it too.
+
+**Each folder's `CLAUDE.md` is that folder's guide**, not one of your notes. It tells the skills (and you) what goes in the folder. Leave it where it is; edit it if you want to change the folder's rules. `/process-inbox` never files the one in `Inbox/`.
+
+**Every note has a status** that says where it is in its life. The skills set it on new notes; change it when a note moves on.
+
+| Status | Used for | Means |
+|---|---|---|
+| `seed` | ideas, new notes | New or rough. A project idea nobody has started yet. |
+| `growing` | projects, topic pages | Being worked on. |
+| `evergreen` | people, settled pages | Kept, and kept current. A person's page starts here. |
+| `archived` | anything finished | Done or retired. Kept, no longer updated. |
+| `open` | tasks | Still to do. A new task starts here. |
+| `done` | tasks | Finished. Tick its box too. |
+
+`/reflect` reads them: a `growing` project with no next step is the first thing it flags.
+
 ## Capture and back up
 
 **Saving a note.** Type `/new-note` and then the thought, in your own words: `/new-note an idea for a herb garden on the balcony`. It picks the folder, tags it, and links it to related notes when there are any.
@@ -43,6 +60,8 @@ Then read `Onboarding/getting-started.md` in your new vault, or just type `/dail
 **Putting something in the inbox.** Tell Claude ("add to my inbox: call the plumber"), or drop a plain `.md` file into `Inbox/` yourself. Any file name, no header needed, one thought per file. `/process-inbox` turns each into a proper note and files it.
 
 **Backing up.** `/push` saves your changes in git. The first time, it also needs to know where your private repository is: give it the address when it asks, or say "back my vault up to <address>". Until then it saves on your machine only, and tells you so. Before it saves, it checks the name and email that will go on your notes' history. If git has none, or only a placeholder like `me@example.com`, it asks you first. It never overwrites a backup that is already there. (If you set `push.command` to a script of your own, that script does the saving, and these checks are its job.)
+
+**What an address looks like.** It is the one your git host shows on the repository's page, under a button like **Code** or **Clone**: `https://github.com/your-name/notes.git`, or, if you use SSH keys, the form that starts with `git@`. A folder works too, on a backup drive for instance: the path of an empty repository made there with `git init --bare`, like `/mnt/backup/notes.git`.
 
 ## The skills
 
