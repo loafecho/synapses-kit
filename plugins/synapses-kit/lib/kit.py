@@ -35,6 +35,10 @@ NO_SETTINGS = "no vault-settings.yaml or vault-layout.yaml found, so every value
 WRITES_NOTES = ("new-note", "ingest", "document", "process-inbox", "close-project")
 # The status a new note starts with, by kind. Every kind not listed starts at notes.default_status.
 STATUS_BY_KIND = {"person": "evergreen", "task": "open"}
+# How every skill talks to the user. One rule here, not a copy in each skill.
+PLAIN_WORDS = ("replies to the user: plain words. Don't use git or note-format terms (git mv, mv, commit, staged, "
+               "untracked, commit hashes, wikilink, frontmatter, YAML) unless the user used them first or this skill's report "
+               "format spells them out: say moved, saved, link, the note's header.")
 
 
 def parse_flat(path: Path) -> dict[str, str]:
@@ -165,6 +169,7 @@ def context(skill: str) -> None:
         print("  ---")
     if skill == "push" and (vault / ".git").exists():
         print(ident(vault)[1])
+    print(PLAIN_WORDS)
     add = vault / need(resolved, "addenda.dir") / f"{skill}.md"
     if add.is_file():
         print(f"addendum: {add.relative_to(vault)}  (the vault owner's rules for this skill; follow them, they win over the skill where they conflict)")
