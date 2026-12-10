@@ -1,5 +1,6 @@
-One note per day, named `YYYY-MM-DD.md`. `/daily` creates today's note from `Resources/templates/daily.md`, carries over yesterday's open checkboxes, and tells you what is waiting in the inbox.
+A log of things that happened and have no better home, one note per day, named `YYYY-MM-DD.md`. A day with nothing to log has no note.
 
-- Log what happened under Log, loose thoughts under Notes.
-- A thought worth keeping gets its own note later; the daily note links to it.
+- An entry is a bold one-line summary, then the facts you would want later: what happened, the cause, what was done, the cost, where something lives. Name things plainly so a search finds them.
+- Project work goes in the project's own log, and a to-do goes in `Tasks/`, not here.
+- `/daily` writes entries ("log that I ...") and, on "good morning", tells you what is waiting without creating a note. `/document` puts loose happenings here too.
 - Old daily notes are never edited to change what happened.
