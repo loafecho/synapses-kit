@@ -9,7 +9,7 @@ The first week with this vault. Each step is one command typed to Claude Code fr
 
 ## Day one
 
-1. **`/daily`** opens today's note. Say what is on your mind; it goes in the note.
+1. **`/daily`** tells you what is waiting: the inbox, what is due, what is overdue. To keep a record of something that happened (a repair, a purchase, a call), say "log that ..." and it goes in today's note.
 2. **`/new-note`** followed by a thought writes it up, tags it, links it and files it. If it has no clear home it goes to `Inbox/`, which is fine.
 3. **`/push`** commits what changed and pushes it. Nothing is saved to git until you run it.
 

@@ -2,7 +2,7 @@
 
 A notes vault that an AI assistant can work in, and the skills to run it.
 
-The vault is plain markdown in git: an inbox, daily notes, projects with a status and a next step, one page per person you deal with (`People/`), one page per topic you have a view on. The skills are the routines that keep it alive: open the day, capture a thought, file the inbox, review what is drifting, close a project. They run in [Claude Code](https://claude.com/claude-code).
+The vault is plain markdown in git: an inbox, a daily log, projects with a status and a next step, one page per person you deal with (`People/`), one page per topic you have a view on. The skills are the routines that keep it alive: open the day, capture a thought, file the inbox, review what is drifting, close a project. They run in [Claude Code](https://claude.com/claude-code).
 
 The structure is the point. The skills are short because the vault tells them what to do: two settings files say how your vault is laid out, and a notes folder holds your own rules for each skill.
 
@@ -67,7 +67,7 @@ Then read `Onboarding/getting-started.md` in your new vault, or just type `/dail
 
 | Skill | What it does |
 |---|---|
-| `/daily` | Opens today's note, carries over open tasks, says what is waiting. |
+| `/daily` | Says what is waiting (inbox, due and overdue tasks), and logs things that happened to today's note. |
 | `/new-note` | Turns a thought or pasted text into a tagged, linked note in the right folder. |
 | `/ingest` | Saves a page, transcript or pasted text and updates the topic pages it bears on. |
 | `/process-inbox` | Files everything in the inbox and tidies it on the way. |

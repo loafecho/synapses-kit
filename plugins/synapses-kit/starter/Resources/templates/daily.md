@@ -5,10 +5,4 @@ status: seed
 domain: personal
 ---
 
-## Focus
-
-## Tasks
-
-## Notes
-
 ## Log
