@@ -40,7 +40,7 @@ Work on a project goes in that project's log. A to-do goes in `<tasks>` as its o
    - Never name more than five per line, and don't name the rest anywhere else in the reply: the total tells the user they exist, and they can ask for the full list.
    - Recent work: `git -C <vault> log --since="3 days ago" --oneline --no-merges | head -10`, summarized in a line or two. If the vault has no git history yet, leave this line out.
    - Today: the number of entries (bold summary lines) under `## Log` in today's note, if it exists.
-   - **Open boxes left from older versions.** Earlier versions of this skill kept a task list inside each daily note and copied it forward every day. Look at the daily notes of the last 30 days before today and collect each distinct open-box text (`- [ ]`, compared ignoring case). Keep a text only if no later daily note has the same text ticked (`- [x]`), and no note in `<tasks>` already has it as a checklist line (it was moved before). Do not copy them anywhere.
+   - **Open boxes left from older versions.** Earlier versions of this skill kept a task list inside each daily note and copied it forward every day. Find the newest daily note before today that has an open `- [ ]` line, however old it is. Look at it and the daily notes of the 30 days before it, and collect each distinct open-box text (`- [ ]`, compared ignoring case). Keep a text only if no later daily note has the same text ticked (`- [x]`), and no note in `<tasks>` already has it as a checklist line (it was moved before). Do not copy them anywhere.
    - **An old daily template or guide.** If `<templates>/daily.md` has `## Focus`, `## Tasks` or `## Notes` sections, or `<daily>/CLAUDE.md` says open boxes are carried over, the vault still has the text of an older version.
 
 4. **Brief the user,** short. The brief itself creates and changes no file; the two offers below write only after the user says yes.
@@ -54,7 +54,7 @@ Work on a project goes in that project's log. A to-do goes in `<tasks>` as its o
    ```
    Leave out any line whose count is zero. Then, only when they apply:
    - Old open boxes: "N open boxes are still in old daily notes: <up to five>." Offer to make a task note in `<tasks>` for every one of the N (in the vault's task format: one note per to-do, the box text as its checklist line). Do it only if the user says yes, then say how many were made. Leave the old notes as they are.
-   - Old template or guide: one line saying the vault's daily template or guide still has text from an older version, and offer to update it. If the user says yes, change only the old parts and keep everything else the user wrote: in the template, remove the `## Focus`, `## Tasks` and `## Notes` headings only if nothing is written under them, and make sure a `## Log` section exists; in the guide, replace only the sentence about carrying open boxes over with "The daily note is a log of things that happened; to-dos go in" followed by the tasks folder's real name (for example `Tasks/`). Never rewrite either file wholesale. Say what changed.
+   - Old template or guide: one line saying the vault's daily template or guide still has text from an older version, and offer to update it. If the user says yes, change only the old parts and keep everything else the user wrote: in the template, remove the `## Focus`, `## Tasks` and `## Notes` headings only if nothing is written under them, and make sure a `## Log` section exists; in the guide, replace only the old sentences (the one about carrying open boxes over, and any that send loose thoughts or tasks to a Notes, Tasks or Focus section) with "The daily note is a log of things that happened; to-dos go in" followed by the tasks folder's real name (for example `Tasks/`). Never rewrite either file wholesale. Say what changed.
    End by asking if there is anything to log.
 
 ### Look back: what happened on a day (writes nothing)
@@ -75,7 +75,7 @@ Work on a project goes in that project's log. A to-do goes in `<tasks>` as its o
 
    ## Log
    ```
-   An older template with more sections (Focus, Tasks, Notes): create today's note without those headings when they are empty in the template, keeping everything else it has, and write under `## Log`. If the template has no `## Log` section, add one at the end. Add no other sections.
+   An older template with more sections (Focus, Tasks, Notes): create today's note without those headings when they are empty in the template, keeping everything else it has, and write under `## Log`. This shapes today's note only; the template file itself changes only through the brief's offer. If the template has no `## Log` section, add one at the end. Add no other sections.
 
 8. **Write the entry** at the end of the Log section: a bold one-line summary, then the facts someone would need later, in the user's own words and numbers (what happened, the cause, what was done, the cost, where something lives). Name things plainly (the device, the shop, the person, the error message) so a search finds the entry. Wikilink a note only after checking that it exists.
 
