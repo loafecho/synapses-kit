@@ -30,20 +30,20 @@ Work on a project goes in that project's log. A to-do goes in `<tasks>` as its o
    - Anything else ("good morning", "what's on today", "what's due", a bare `/daily`) is a **brief**.
    - A message with more than one: do each, the brief first.
 
-### Brief: what is waiting (writes nothing)
+### Brief: what is waiting
 
 3. **Gather, in one pass.** "Open" below means a task note whose `status:` is not `done`, `cancelled` or `archived`, and that has no ticked-only checklist (at least one `- [ ]`, or no checklist at all).
    - Inbox count: markdown files in `<inbox>`, not counting its `CLAUDE.md` guide file.
    - Due soon: open notes in `<tasks>` with a `due:` date from today to 3 days ahead. Give the total and name at most five, the soonest first.
    - Overdue: open notes in `<tasks>` with a `due:` date before today. Give the total and name at most five, the longest overdue first.
    - No date: open notes in `<tasks>` with no `due:` date (missing or empty). Give the total and name at most five, the most recently created first (by `created:`).
-   - Never name more than five in any line: the total tells the user the rest exist.
+   - Never name more than five per line, and don't name the rest anywhere else in the reply: the total tells the user they exist, and they can ask for the full list.
    - Recent work: `git -C <vault> log --since="3 days ago" --oneline --no-merges | head -10`, summarized in a line or two. If the vault has no git history yet, leave this line out.
    - Today: the number of entries (bold summary lines) under `## Log` in today's note, if it exists.
-   - **Open boxes left from older versions.** Earlier versions of this skill kept a task list inside each daily note and copied it forward every day, so the newest daily note that has open `- [ ]` lines holds the current list. Find that note. Count its open boxes, leaving out any whose text already has a matching task note in `<tasks>` (it was moved before). Do not copy them anywhere.
+   - **Open boxes left from older versions.** Earlier versions of this skill kept a task list inside each daily note and copied it forward every day, so the newest daily note that has open `- [ ]` lines holds the current list. Find that note and list its open boxes. Also look at the daily notes of the 30 days before it for open boxes whose text is not in that list and that no later daily note shows ticked (`- [x]` with the same text); add those. Leave out any box whose text (ignoring case) already appears as a checklist line in a note in `<tasks>`: it was moved before. Do not copy them anywhere.
    - **An old daily template or guide.** If `<templates>/daily.md` has `## Focus`, `## Tasks` or `## Notes` sections, or `<daily>/CLAUDE.md` says open boxes are carried over, the vault still has the text of an older version.
 
-4. **Brief the user,** short, and create no file:
+4. **Brief the user,** short. The brief itself creates and changes no file; the two offers below write only after the user says yes.
    ```
    Inbox: N items
    Due soon: N (up to five names)
@@ -53,8 +53,8 @@ Work on a project goes in that project's log. A to-do goes in `<tasks>` as its o
    Today: N entries logged
    ```
    Leave out any line whose count is zero. Then, only when they apply:
-   - Old open boxes: "N open boxes are still in the <date> daily note: <up to five>." Offer to make a task note in `<tasks>` for every one of the N (in the vault's task format: one note per to-do, the box as its checklist). Do it only if the user says yes, then say how many were made. Leave the old note as it is.
-   - Old template or guide: one line saying the vault's daily template or guide is from an older version, and offer to replace them with the new starter text (frontmatter and a single `## Log` section; the guide describing the daily note as a log). Do it only if the user says yes.
+   - Old open boxes: "N open boxes are still in old daily notes: <up to five>." Offer to make a task note in `<tasks>` for every one of the N (in the vault's task format: one note per to-do, the box text as its checklist line). Do it only if the user says yes, then say how many were made. Leave the old notes as they are.
+   - Old template or guide: one line saying the vault's daily template or guide still has text from an older version, and offer to update it. If the user says yes, change only the old parts and keep everything else the user wrote: in the template, remove the `## Focus`, `## Tasks` and `## Notes` headings only if nothing is written under them, and make sure a `## Log` section exists; in the guide, replace only the sentence about carrying open boxes over with "The daily note is a log of things that happened; to-dos go in `<tasks>`." Never rewrite either file wholesale. Say what changed.
    End by asking if there is anything to log.
 
 ### Look back: what happened on a day (writes nothing)
