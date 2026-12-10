@@ -1,7 +1,7 @@
 ---
 name: daily
 description: >-
-  Use when the user wants to start their day or see what is waiting ("good morning", "what's on today", "what's due"), or to log something to today's note ("log this", "add this to today's note", "what did I do yesterday"). Notes on other topics use new-note.
+  Use when the user wants to start their day or see what is waiting ("good morning", "what's on today", "what's due"), to log something that happened to today's note ("log this", "add this to today's note"), or to look back at a day ("what did I do yesterday"). Notes on other topics use new-note.
 ---
 
 ## Step 0: load this vault's context
@@ -18,38 +18,54 @@ It prints the vault root, the folder for each location (`daily`, `inbox`, `tasks
 
 A log, not a form. Today's note holds short entries about things that happened and have no better home: a repair, a purchase, an account detail, an incident, a lesson learned. It is created when the first entry is written. A day with nothing logged has no note, and that is normal.
 
-Work on a project goes in that project's log. A to-do goes in `<tasks>` as its own note, never only in a daily note. The daily note is how those loose things stay findable later by searching the vault.
+Work on a project goes in that project's log. A to-do goes in `<tasks>` as its own note, never in a daily note. The daily note is how those loose things stay findable later by searching the vault.
 
 ## Workflow
 
 1. **Today's date.** `date +%Y-%m-%d` and `date +%A`. Today's note is `<daily>/<YYYY-MM-DD>.md`.
 
-2. **Decide which of two things the user wants.** Something to log ("log that I...", "add to today's note: ...", a description of something that happened) is a **log**. Anything else ("good morning", "what's on today", "what's due", a bare `/daily`) is a **brief**. If a message has both, do both: the brief first, then the log.
+2. **Decide what the user wants.**
+   - Something that happened, to be kept ("log that I...", "add to today's note: ...") is a **log**.
+   - A question about a past day ("what did I do yesterday", "what did I log on the 3rd") is a **look back**.
+   - Anything else ("good morning", "what's on today", "what's due", a bare `/daily`) is a **brief**.
+   - A message with more than one: do each, the brief first.
 
 ### Brief: what is waiting (writes nothing)
 
-3. **Gather, in one pass:**
+3. **Gather, in one pass.** "Open" below means a task note whose `status:` is not `done`, `cancelled` or `archived`, and that has no ticked-only checklist (at least one `- [ ]`, or no checklist at all).
    - Inbox count: markdown files in `<inbox>`, not counting its `CLAUDE.md` guide file.
-   - Due soon: notes in `<tasks>` with an open `- [ ]` box and a `due:` date from today to 3 days ahead.
-   - Overdue: notes in `<tasks>` with an open `- [ ]` box and a `due:` date before today. Give the total and name at most five, the longest overdue first.
-   - No date: notes in `<tasks>` with an open `- [ ]` box and no `due:` date (missing or empty). Give the total and name at most five, the most recently created first (by `created:`). Never name more than five: the total tells the user the rest exist.
-   - Recent work: `git -C <vault> log --since="3 days ago" --oneline --no-merges | head -10`, summarized in a line or two.
-   - Today's note, if it exists: how many entries it has.
-   - **Open boxes left in old daily notes.** Earlier versions of this skill kept a task list inside each daily note. Look at the most recent daily note before today: if it has open `- [ ]` lines, count them and name at most five. Do not copy them anywhere.
+   - Due soon: open notes in `<tasks>` with a `due:` date from today to 3 days ahead. Give the total and name at most five, the soonest first.
+   - Overdue: open notes in `<tasks>` with a `due:` date before today. Give the total and name at most five, the longest overdue first.
+   - No date: open notes in `<tasks>` with no `due:` date (missing or empty). Give the total and name at most five, the most recently created first (by `created:`).
+   - Never name more than five in any line: the total tells the user the rest exist.
+   - Recent work: `git -C <vault> log --since="3 days ago" --oneline --no-merges | head -10`, summarized in a line or two. If the vault has no git history yet, leave this line out.
+   - Today: the number of entries (bold summary lines) under `## Log` in today's note, if it exists.
+   - **Open boxes left from older versions.** Earlier versions of this skill kept a task list inside each daily note and copied it forward every day, so the newest daily note that has open `- [ ]` lines holds the current list. Find that note. Count its open boxes, leaving out any whose text already has a matching task note in `<tasks>` (it was moved before). Do not copy them anywhere.
+   - **An old daily template or guide.** If `<templates>/daily.md` has `## Focus`, `## Tasks` or `## Notes` sections, or `<daily>/CLAUDE.md` says open boxes are carried over, the vault still has the text of an older version.
 
 4. **Brief the user,** short, and create no file:
    ```
    Inbox: N items
-   Due soon: ...
+   Due soon: N (up to five names)
    Overdue: N (up to five names)
    Tasks with no date: N (up to five names)
    Recent activity: ...
+   Today: N entries logged
    ```
-   Leave out any line whose count is zero. If old daily notes hold open boxes, add one line naming them and offer to turn each into a task note in `<tasks>`; do that only if the user says yes. End by asking if there is anything to log.
+   Leave out any line whose count is zero. Then, only when they apply:
+   - Old open boxes: "N open boxes are still in the <date> daily note: <up to five>." Offer to make a task note in `<tasks>` for every one of the N (in the vault's task format: one note per to-do, the box as its checklist). Do it only if the user says yes, then say how many were made. Leave the old note as it is.
+   - Old template or guide: one line saying the vault's daily template or guide is from an older version, and offer to replace them with the new starter text (frontmatter and a single `## Log` section; the guide describing the daily note as a log). Do it only if the user says yes.
+   End by asking if there is anything to log.
+
+### Look back: what happened on a day (writes nothing)
+
+5. Read that day's note in `<daily>` and summarize its Log entries (and any other filled-in sections) in a few lines. If there is no note for that day, say so, and mention the vault's commits from that day (`git -C <vault> log --since=... --until=... --oneline`) if there are any. Never create or change a file.
 
 ### Log: add an entry to today's note
 
-5. **Open or create today's note.** If it exists, read it. If not, create it from `<templates>/daily.md`, filling `{{date}}` and `{{day}}`. If there is no template, use:
+6. **Route first.** If the entry is about a project that has a note, write it in that project's log instead, say so, and do not create today's note. If the message includes a to-do, keep only what happened in the entry and offer to make the to-do a task note in `<tasks>`; never write it as a `- [ ]` box in the daily note.
+
+7. **Open or create today's note.** If it exists, read it. If not, create it from `<templates>/daily.md`, filling `{{date}}` and `{{day}}`. If there is no template, use:
    ```markdown
    ---
    created: {{date}}
@@ -59,17 +75,16 @@ Work on a project goes in that project's log. A to-do goes in `<tasks>` as its o
 
    ## Log
    ```
-   An older template with more sections (Focus, Tasks, Notes) still works: write under its Log section and leave the other sections empty. Never add sections.
+   An older template with more sections (Focus, Tasks, Notes) still works: write under its `## Log` section and leave the others empty. If the template has no `## Log` section, add one at the end. Add no other sections.
 
-6. **Write the entry** at the end of the Log section: a bold one-line summary, then the facts someone would need later, in the user's own words and numbers (what happened, the cause, what was done, the cost, where something lives). Name things plainly (the device, the shop, the person, the error message) so a search finds the entry. Wikilink a note only after checking that it exists.
+8. **Write the entry** at the end of the Log section: a bold one-line summary, then the facts someone would need later, in the user's own words and numbers (what happened, the cause, what was done, the cost, where something lives). Name things plainly (the device, the shop, the person, the error message) so a search finds the entry. Wikilink a note only after checking that it exists.
 
-7. **Route what doesn't belong here.** If the entry is about a project that has a note, write it in that project's log instead and say so. If it includes a to-do, offer to make it a task note in `<tasks>`; don't leave it only as a box in the daily note.
-
-8. **Report** the path and the entry in one or two lines.
+9. **Report** the path and the entry in one or two lines.
 
 ## Rules
 
-- A brief never creates or changes a file.
+- A brief and a look back never create or change a file.
 - Never invent an entry, a task or a fact. Log only what the user said.
 - Never edit an earlier day's note to change what happened. A correction goes in today's note.
+- Never commit or push. Saving to git is `/push`'s job.
 - Keep the brief short: the user is orienting, not reading a report.

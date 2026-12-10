@@ -81,6 +81,8 @@ Then read `Onboarding/getting-started.md` in your new vault, or just type `/dail
 
 If another plugin has a skill with the same name, type the full one: `/synapses-kit:reflect`.
 
+**Upgrading from 0.2.7 or earlier.** `/daily` changed in 0.2.8: "good morning" now only tells you what is waiting and writes nothing, and the daily note is a log with one section, created when you first log something. Open boxes are no longer copied from day to day; the first brief after the upgrade names any left in your last daily note and offers to make them task notes. Your vault's own `Daily/CLAUDE.md` and daily template keep the old text until you update them: `/daily` offers to, and `/setup` shows what changed.
+
 ## How it fits your vault
 
 Every skill starts by reading three things from the vault it is run in:

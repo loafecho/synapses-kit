@@ -80,7 +80,7 @@ The test is whether the note still teaches what it must with the value replaced.
    - **Pickup work**: a note in `tasks` with the vault's usual frontmatter, a "Context at pickup" section holding the least the next session needs, and an ordered `- [ ]` checklist. Point the project's next-step line at it with a wikilink.
    - **New person**: a note in `people`, one line on who they are and why they matter.
    - **Fact**: the existing note in `context` that fits, else a short new one there.
-   - **Something that happened with no other home** (a repair, a purchase, an account change, an incident with no project): an entry under `## Log` in today's note in `daily`, created from `<templates>/daily.md` if it doesn't exist yet. A bold one-line summary, then the facts in the user's own numbers. If a project or an existing `context` note covers it, write it there instead, not in both.
+   - **Something that happened with no other home** (a repair, a purchase, an account change, an incident with no project): an entry under `## Log` in today's note in `daily`. If the note doesn't exist yet, create it from `<templates>/daily.md` with `{{date}}` and `{{day}}` filled in (no template: frontmatter `created`, `tags: [daily]`, `status: seed`, then a single `## Log` section; an older template with more sections: write under its `## Log`). A bold one-line summary, then the facts in the user's own numbers. If a project or an existing `context` note covers it, write it there instead, not in both. A to-do in it becomes a task note, never a `- [ ]` box in the daily note.
    - **Pattern**: `context` if it is knowledge; the vault's guide file if it is a vault-wide rule.
    - **Concept update**: edit the page in `concepts`, add a dated line saying what shifted, and link the evidence. Never settle a contradiction yourself: show both sides to the user.
    - **Raw artifact**: a file in `sources`, with no analysis added to it.
@@ -95,6 +95,7 @@ The test is whether the note still teaches what it must with the value replaced.
 - One verdict, one approval, one pass.
 - Don't document this run of the skill.
 - Don't repeat what a commit message says.
+- Never commit or push. Saving to git is `/push`'s job; say that the notes are written but not yet saved.
 - Use only what the conversation or the vault holds. Never fill a gap with a guess.
 - Write for finding it later, not for completeness.
 
