@@ -6,9 +6,9 @@ The kit is the part anyone can install. This page is the other part: how one per
 
 **Morning.** I type `/daily` (or just "good morning"). It tells me what is waiting: how many captures sit in the inbox, what is due or overdue, and what changed in the vault in the last few days. It writes nothing. That is the whole planning ritual. If the brief says twelve things are in the inbox, I know what the first twenty minutes are for.
 
-**The daily note is a log, not a form.** I used to start each day with a note full of headings, and most of those notes stayed empty. Now a daily note exists only when something happened that has no better home: the boiler was serviced, a refund came through, the car got new tires. One line saying what, then the details I would hate to dig for later (the part number, the cost, who did it). Months later a search for "boiler" finds it. Project work goes in the project's log and to-dos go in `Tasks/`, so nothing important lives only in a daily note.
+**The daily note is a log, not a form.** I used to start each day with a note full of headings, and most of those notes stayed empty. Now a daily note exists only when something happened that has no better home: an appliance repair, a refund, a renewal. One line saying what, then the details I would hate to dig for later (the part number, the cost, who did it). Months later a search for the appliance's name finds it. Project work goes in the project's log and to-dos go in `Tasks/`, so nothing important lives only in a daily note.
 
-> `Daily/2026-03-14.md`: ***Boiler serviced.** Annual service by the same technician as last year, $140. Pressure was low; topped up to 1.5 bar. Next service due March.*
+> `Daily/YYYY-MM-DD.md` (an invented example): ***Replaced the dishwasher's drain pump.** Part number on the old pump's label, ordered from the maker's site. Error code gone.*
 
 **During the day, capture without deciding.** Most of what I put in the vault arrives as one rough line: dictated on a walk, pasted from a chat, forwarded from somewhere else. It goes to `Inbox/` as a plain file with no title, no tags and no thought about where it belongs. Deciding where something goes is the slow part, so I never do it at the moment of capture.
 
